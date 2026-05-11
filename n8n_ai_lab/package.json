@@ -1,0 +1,12 @@
+{
+    "name": "n8n-ai-lab",
+    "version": "1.0.0",
+    "description": "Isolated n8n experiment",
+    "main": "index.js",
+    "scripts": {
+        "start": "n8n"
+    },
+    "dependencies": {
+        "n8n": "^2.3.2"
+    }
+}

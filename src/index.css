@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-gray-100 font-sans antialiased;
+    background-color: #0F172A;
+    /* dark-bg */
+    background-image: radial-gradient(circle at top right, #1E1B4B, transparent 40%),
+      radial-gradient(circle at bottom left, #312E81, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-500 text-white;
+  }
+
+  /* Custom Scrollbar for Dark Theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Scrollbar hide utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: #0F172A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-700 rounded-full hover:bg-secondary-600 transition-colors;
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 text-white shadow-lg transition-all duration-300;
+  }
+
+  .glass-card {
+    background-color: rgba(15, 23, 42, 0.7);
+    /* secondary-900 with opacity */
+    @apply backdrop-blur-lg border border-white/10 shadow-xl;
+  }
+
+  .input-dark {
+    background-color: rgba(15, 23, 42, 0.5);
+    /* secondary-900/50 */
+    @apply border border-secondary-700 text-white placeholder-secondary-400 focus:border-primary-500 focus:ring-1 focus:ring-primary-500 outline-none rounded-lg transition-all;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+  }
+}
+
+/* Animations */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* Print Styles for High-Fidelity PDF Generation */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: 'Cairo', 'Inter', sans-serif !important;
+  }
+
+  .no-print,
+  nav,
+  header,
+  button,
+  .fixed,
+  .sidebar,
+  [role="button"] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .min-h-screen {
+    min-height: auto !important;
+    background: white !important;
+  }
+
+  .max-w-7xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .grid {
+    display: block !important;
+  }
+
+  .bg-white\/5,
+  .bg-white\/10,
+  .bg-indigo-900\/10,
+  .bg-blue-900\/10,
+  .bg-\[\#0F172A\],
+  .bg-\[\#020617\],
+  .bg-gradient-to-br {
+    background: transparent !important;
+    border-color: #eee !important;
+    color: #1a1a1a !important;
+  }
+
+  .text-white {
+    color: black !important;
+  }
+
+  .text-gray-400,
+  .text-gray-300,
+  .text-indigo-400 {
+    color: #444 !important;
+  }
+
+  .rounded-\[3rem\],
+  .rounded-\[2\.5rem\] {
+    border-radius: 1rem !important;
+  }
+
+  .p-10,
+  .p-8 {
+    padding: 1.5rem !important;
+  }
+
+  .shadow-2xl,
+  .shadow-xl,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Force break after sections if needed */
+  .page-break {
+    page-break-after: always;
+  }
+}
